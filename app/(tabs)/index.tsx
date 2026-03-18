@@ -1,3 +1,4 @@
+import { ThemeButton } from "@/components/theme-button";
 import { Colors } from "@/constants/theme";
 import { useColorScheme } from "@/hooks/use-color-scheme";
 import { StyleSheet, Text, View } from "react-native";

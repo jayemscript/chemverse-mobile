@@ -81,8 +81,9 @@ export default function TabLayout() {
 const styles = StyleSheet.create({
   floatingTab: {
     position: "absolute",
-    bottom: 20,
-    left: 20,
+    bottom: 60,
+    left: 10,
+    margin:10,
     right: 10,
     borderRadius: 20,
     height: 70,

@@ -12,7 +12,8 @@ type IconSymbolName =
   | "book.fill"
   | "questionmark.circle.fill"
   | "gamecontroller.circle.fill"
-  | "flask.fill";
+  | "flask.fill"
+  | "chevron.right";
 
 type IconMappingEntry = {
   material?: ComponentProps<typeof MaterialIcons>["name"];
@@ -35,6 +36,11 @@ const MAPPING: IconMapping = {
     fontAwesome: "code",
     ionicons: "code-slash",
   },
+  "chevron.right": {
+    material: "code",
+    fontAwesome: "code",
+    ionicons: "code-slash",
+  },
   "book.fill": { material: "book", fontAwesome: "book", ionicons: "book" },
   "questionmark.circle.fill": {
     material: "help",
@@ -47,9 +53,9 @@ const MAPPING: IconMapping = {
     ionicons: "game-controller",
   },
   "flask.fill": {
-    material: 'science',
-    fontAwesome: "flask", 
-    ionicons: "flask", 
+    material: "science",
+    fontAwesome: "flask",
+    ionicons: "flask",
   },
 };
 

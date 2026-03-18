@@ -1,9 +1,9 @@
-
 // app.config.js
-import 'dotenv/config';
+import "dotenv/config";
 
 export default ({ config }) => ({
   ...config,
+  plugins: [...(config.plugins ?? []), "expo-secure-store"],
   android: {
     ...config.android,
     package: process.env.ANDROID_PACKAGE || config.android.package,

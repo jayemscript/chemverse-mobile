@@ -7,7 +7,7 @@ import { Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import "react-native-reanimated";
 
-import { useColorScheme } from "@/hooks/use-color-scheme";
+import { useColorScheme } from "@/hooks/use-color-scheme"; // ← now preference-aware
 import { useOTAUpdate } from "@/hooks/useOTAUpdate";
 
 export const unstable_settings = {
@@ -16,13 +16,10 @@ export const unstable_settings = {
 
 export default function RootLayout() {
   useOTAUpdate();
-  const colorScheme = useColorScheme();
+  const colorScheme = useColorScheme(); // ← returns light | dark based on preference
 
   return (
-    <ThemeProvider
-      value={colorScheme === "dark" ? DarkTheme : DefaultTheme}
-      children={undefined}
-    >
+    <ThemeProvider value={colorScheme === "dark" ? DarkTheme : DefaultTheme} children={undefined}>
       <Stack>
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         <Stack.Screen
@@ -30,7 +27,7 @@ export default function RootLayout() {
           options={{ presentation: "modal", title: "Modal" }}
         />
       </Stack>
-      <StatusBar style="auto" />
+      <StatusBar style={colorScheme === "dark" ? "light" : "dark"} />
     </ThemeProvider>
   );
 }
