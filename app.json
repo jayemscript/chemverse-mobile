@@ -20,7 +20,7 @@
       },
       "edgeToEdgeEnabled": true,
       "predictiveBackGestureEnabled": false,
-      "package": "com.jayemz.chemversemobile"
+      "package": "com.syntaxsentinels.chemversemobile"
     },
     "web": {
       "output": "static",
@@ -51,6 +51,6 @@
         "projectId": "72364f00-a704-4d47-a6e5-a3d9adbf05aa"
       }
     },
-    "owner": "jayemz"
+    "owner": "syntax-sentinels"
   }
 }
