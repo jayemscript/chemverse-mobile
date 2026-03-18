@@ -3,6 +3,15 @@
     "name": "chemverse-mobile",
     "slug": "chemverse-mobile",
     "version": "1.0.0",
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/72364f00-a704-4d47-a6e5-a3d9adbf05aa",
+      "enabled": true,
+      "fallbackToCacheTimeout": 0,
+      "checkAutomatically": "ON_LOAD"
+    },
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "chemversemobile",
