@@ -79,6 +79,7 @@ export default function HomeScreen() {
       ]}
     >
       <Text style={{ color: textColor, fontSize: 18 }}>Home Page</Text>
+      <Text style={{ color: textColor, fontSize: 18 }}>TEST UPDATE</Text>
     </View>
   );
 }
