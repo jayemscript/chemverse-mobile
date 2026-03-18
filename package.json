@@ -12,6 +12,8 @@
     "clean": "rm -rf node_modules && npm install",
     "build-android-dev": "npm run clean && eas build --platform android --profile development",
     "build-ios-dev": "npm run clean && eas build --platform ios --profile development",
+    "build-android-preview": "eas build --platform android --profile preview",
+    "build-ios-preview": "eas build --platform ios --profile preview",
     "build-android-prod": "npm run clean && eas build --platform android --profile production",
     "build-ios-prod": "npm run clean && eas build --platform ios --profile production",
     "update:dev": "eas update --branch development --message",

@@ -1,19 +1,15 @@
 // hooks/useOTAUpdate.ts
-import * as Updates from "expo-updates";
 import { useEffect } from "react";
 import { Alert } from "react-native";
-import Constants, { ExecutionEnvironment } from "expo-constants";
-
-// expo-updates native module doesn't exist in Expo Go
-const isExpoGo =
-  Constants.executionEnvironment === ExecutionEnvironment.StoreClient;
 
 export function useOTAUpdate() {
   useEffect(() => {
-    if (__DEV__ || isExpoGo) return; // skip in Expo Go and dev Metro
+    if (__DEV__) return; //  exits before any import happens
 
     async function checkForUpdate() {
       try {
+        const Updates = await import("expo-updates"); //  lazy, only runs in prod
+
         const update = await Updates.checkForUpdateAsync();
         if (update.isAvailable) {
           await Updates.fetchUpdateAsync();
