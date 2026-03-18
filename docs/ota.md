@@ -1,5 +1,8 @@
-# Push to development channel
-eas update --branch development --message "fix: nav bug"
+# development
+npm run update:dev -- "fix: button color"
 
-# Push to production channel
-eas update --branch production --message "feat: new periodic table screen"
+# preview
+npm run update:preview -- "feat: new element screen"
+
+# production
+npm run update:prod -- "fix: crash on molecule viewer"
