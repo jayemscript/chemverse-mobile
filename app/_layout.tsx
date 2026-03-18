@@ -7,8 +7,9 @@ import { Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import "react-native-reanimated";
 
-import { useColorScheme } from "@/hooks/use-color-scheme"; // ← now preference-aware
+import { useColorScheme } from "@/hooks/use-color-scheme";
 import { useOTAUpdate } from "@/hooks/useOTAUpdate";
+import { useAppFonts } from "@/hooks/use-fonts"; 
 
 export const unstable_settings = {
   anchor: "(tabs)",
@@ -16,10 +17,13 @@ export const unstable_settings = {
 
 export default function RootLayout() {
   useOTAUpdate();
-  const colorScheme = useColorScheme(); // ← returns light | dark based on preference
+  const colorScheme = useColorScheme();
+  const fontsLoaded = useAppFonts(); 
+
+  if (!fontsLoaded) return null; 
 
   return (
-    <ThemeProvider value={colorScheme === "dark" ? DarkTheme : DefaultTheme} children={undefined}>
+    <ThemeProvider value={colorScheme === "dark" ? DarkTheme : DefaultTheme}>
       <Stack>
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         <Stack.Screen

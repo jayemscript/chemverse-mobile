@@ -1,5 +1,5 @@
-import { useThemeStore, type ThemePreference } from "@/stores/theme-store";
 import { useThemeColor } from "@/hooks/use-theme-color";
+import { useThemeStore, type ThemePreference } from "@/stores/theme-store";
 import { Moon, Sun, SunMoon } from "lucide-react-native";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
@@ -33,7 +33,8 @@ export function ThemeButton() {
             onPress={() => setPreference(value)}
             style={[
               styles.segment,
-              active && { backgroundColor: background, shadowColor: tint },
+              active && { backgroundColor: background },
+              active && styles.segmentActive,
             ]}
             accessibilityRole="radio"
             accessibilityState={{ checked: active }}
@@ -63,7 +64,7 @@ export function ThemeButton() {
 const styles = StyleSheet.create({
   track: {
     flexDirection: "row",
-    borderRadius: 12,
+    borderRadius: 14,
     borderWidth: 1,
     padding: 3,
     alignSelf: "flex-start",
@@ -71,15 +72,20 @@ const styles = StyleSheet.create({
   segment: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 5,
+    gap: 6, // was 10
+    // margin: 5,        // ← REMOVE this, it breaks tight fit
     paddingVertical: 6,
-    paddingHorizontal: 12,
+    paddingHorizontal: 10,
+    borderRadius: 9, // was 2 — needs to match track radius minus padding
+    elevation: 0, // inactive: no elevation
+  },
+  segmentActive: {
     borderRadius: 9,
-    // active shadow
+    shadowColor: "#000",
     shadowOffset: { width: 0, height: 1 },
     shadowOpacity: 0.12,
     shadowRadius: 3,
-    elevation: 2,
+    elevation: 2, // active: lift it
   },
   label: {
     fontSize: 13,
