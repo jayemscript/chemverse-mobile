@@ -1,10 +1,38 @@
+// app/(tabs)/index.tsx
 import { ThemedText } from "@/components/themed-text";
 import { ThemedView } from "@/components/themed-view";
+import { PeriodicTable } from "@/features/periodic-table/periodic-table";
 import { router } from "expo-router";
+import * as ScreenOrientation from "expo-screen-orientation";
 import { SettingsIcon } from "lucide-react-native";
-import { StyleSheet, TouchableOpacity, View } from "react-native";
+import { useEffect } from "react";
+import {
+  StyleSheet,
+  TouchableOpacity,
+  View,
+  useWindowDimensions,
+} from "react-native";
+
+const COLS = 18;
+const GAP = 1.5;
+const H_PADDING = 16;
 
 export default function HomeScreen() {
+  const { width, height } = useWindowDimensions();
+  const isLandscape = width > height;
+
+  useEffect(() => {
+    ScreenOrientation.lockAsync(ScreenOrientation.OrientationLock.LANDSCAPE);
+    return () => {
+      ScreenOrientation.lockAsync(ScreenOrientation.OrientationLock.PORTRAIT);
+    };
+  }, []);
+
+  const cellSize = Math.max(
+    20,
+    Math.floor((width - H_PADDING * 2 - (COLS - 1) * GAP) / COLS),
+  );
+
   return (
     <ThemedView style={styles.container}>
       <View style={styles.header}>
@@ -16,11 +44,10 @@ export default function HomeScreen() {
             <SettingsIcon size={24} color="#611c69" />
           </TouchableOpacity>
         </View>
+      </View>
 
-        <ThemedText style={styles.description}>
-          Explore chemistry in a simple, interactive way. Learn about atoms,
-          molecules, elements, and reactions—all in one kid-friendly app.
-        </ThemedText>
+      <View style={styles.tableWrapper}>
+        <PeriodicTable cellSize={cellSize} />
       </View>
     </ThemedView>
   );
@@ -29,13 +56,12 @@ export default function HomeScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    alignItems: "center",
   },
   header: {
     width: "100%",
-    alignItems: "flex-start",
-    paddingTop: 55,
+    paddingTop: 20,
     paddingHorizontal: 20,
+    paddingBottom: 6,
   },
   headerTop: {
     flexDirection: "row",
@@ -43,8 +69,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     width: "100%",
   },
-  description: {
-    fontSize: 15,
-    marginTop: 5,
+  tableWrapper: {
+    flex: 1,
   },
 });

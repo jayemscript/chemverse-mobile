@@ -3,7 +3,16 @@ import "dotenv/config";
 
 export default ({ config }) => ({
   ...config,
-  plugins: [...(config.plugins ?? []), "expo-secure-store"],
+  plugins: [
+    ...(config.plugins ?? []),
+    "expo-secure-store",
+    [
+      "expo-screen-orientation",
+      {
+        initialOrientation: "DEFAULT",
+      },
+    ],
+  ],
   android: {
     ...config.android,
     package: process.env.ANDROID_PACKAGE || config.android.package,
